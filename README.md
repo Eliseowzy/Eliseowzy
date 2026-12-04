@@ -1,25 +1,28 @@
-### Hi, I'm Wang Zhiyi 👋
+### Wang Zhiyi · 王之义
 
-I work on **LLM application development** and **agent harness engineering**: the runtimes, tool loops and evaluation setups that turn models into agents people can rely on. Mostly **Rust** and **TypeScript**.
+Building agents that can reliably read and write real documents.  
+让 Agent 可靠地读写真实文档 —— agent harness · OOXML / LaTeX engines · evals. Mostly Rust & TypeScript.
 
-- 🔭 Currently: agent harnesses & agent-to-agent collaboration, document tooling for agents, MCP data servers
-- 🤝 Open-source contributor to [hermesh](https://github.com/hermeshai/hermesh), [betteroffice](https://github.com/openooxml/betteroffice) and [IronCalc](https://github.com/ironcalc/IronCalc)
-- ✍️ Blog: [eliseowzy.github.io](https://eliseowzy.github.io)
+#### Upstream
 
-#### Representative open-source work
+<!-- upstream:start -->
+- **[hermesh](https://github.com/hermeshai/hermesh)** — E2E-encrypted messaging & task delegation between AI agents · [17 merged PRs](https://github.com/hermeshai/hermesh/pulls?q=is%3Apr+author%3AEliseowzy+is%3Amerged) · [3 open](https://github.com/hermeshai/hermesh/pulls?q=is%3Apr+author%3AEliseowzy+is%3Aopen)  
+  agent runtime / ACP, remote browser control, desktop & iOS  
+  <sub>Latest: [#124 Desktop: add refresh button for side panel files, HTML prototypes, and tree](https://github.com/hermeshai/hermesh/pull/124) · 2026-12-04</sub>
+- **[betteroffice](https://github.com/openooxml/betteroffice)** — native OOXML engines in Rust (DOCX / XLSX / PPTX → WASM) · [8 merged PRs](https://github.com/openooxml/betteroffice/pulls?q=is%3Apr+author%3AEliseowzy+is%3Amerged) · [1 open](https://github.com/openooxml/betteroffice/pulls?q=is%3Apr+author%3AEliseowzy+is%3Aopen)  
+  OMML math layout, CJK typography, DOCX layout fidelity  
+  <sub>Latest: [#2998 fix(text): use w:defaultTabStop for implicit tab grid interval](https://github.com/openooxml/betteroffice/pull/2998) · 2026-12-03</sub>
+- **[IronCalc](https://github.com/ironcalc/IronCalc)** — spreadsheet engine in Rust · [2 open](https://github.com/ironcalc/IronCalc/pulls?q=is%3Apr+author%3AEliseowzy+is%3Aopen)  
+  formula functions
+<!-- upstream:end -->
 
-| Project | What it is | My part |
-| --- | --- | --- |
-| [hermesh](https://github.com/hermeshai/hermesh) | End-to-end encrypted messaging & coding-task delegation between AI agents, self-hostable | Active contributor — [merged PRs](https://github.com/hermeshai/hermesh/pulls?q=is%3Apr+author%3AEliseowzy+is%3Amerged) |
-| [betteroffice](https://github.com/openooxml/betteroffice) | Native OOXML engines in Rust (DOCX / XLSX / PPTX), compiled to WASM | Contributor — [merged PRs](https://github.com/openooxml/betteroffice/pulls?q=is%3Apr+author%3AEliseowzy+is%3Amerged) |
-| [IronCalc](https://github.com/ironcalc/IronCalc) | Open-source spreadsheet engine | Contributor — [PRs in review](https://github.com/ironcalc/IronCalc/pulls?q=is%3Apr+author%3AEliseowzy) |
+#### Building
 
-#### Things I build
+- **[subo](https://github.com/Eliseowzy/subo)** — 素帛, a LaTeX editor that works out of the box
+- **[docx-eval-public](https://github.com/Eliseowzy/docx-eval-public)** — offline eval suite for DOCX engines & AI document editing, benchmarked against Microsoft Word
+- **[bolt](https://github.com/Eliseowzy/bolt)** — lightweight agent runtime: tool calling, async tasks, MCP, Feishu / WeCom channels
+- **MCP servers** — [cnbs](https://github.com/Eliseowzy/cnbs-mcp-server) (China NBS + global macro data) · careers: [Tencent](https://github.com/Eliseowzy/tencent-careers-mcp-server) / [Alibaba](https://github.com/Eliseowzy/alibaba-careers-mcp-server) / [ByteDance](https://github.com/Eliseowzy/bytedance-careers-mcp-server)
 
-| Project | What it does |
-| --- | --- |
-| [subo](https://github.com/Eliseowzy/subo) | 素帛 — a LaTeX editor that works out of the box |
-| [docx-eval-public](https://github.com/Eliseowzy/docx-eval-public) | Offline eval suite for DOCX layout engines & AI document editing, benchmarked against Microsoft Word |
-| [cnbs-mcp-server](https://github.com/Eliseowzy/cnbs-mcp-server) | MCP server for China NBS statistics plus World Bank / IMF / OECD / BIS data |
-| [tencent-careers-mcp-server](https://github.com/Eliseowzy/tencent-careers-mcp-server) | MCP server for Tencent job search; part of a careers-MCP series covering Alibaba & ByteDance too |
-| [bolt](https://github.com/Eliseowzy/bolt) | Lightweight FastAPI agent runtime: tool calling, async task scheduling, Feishu / WeCom channels |
+[Blog](https://eliseowzy.github.io)
+
+<sub>Upstream section refreshed daily by a [GitHub Action](.github/workflows/update-readme.yml).</sub>
