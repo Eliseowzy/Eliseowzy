@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Regenerate the "Upstream" section of README.md from live GitHub data.
+"""Regenerate the auto-managed sections of README.md from live GitHub data.
 
-Counts merged / open PRs authored by USER in each upstream repo and shows the
-most recently merged one, so the profile never carries stale numbers.
-Runs daily in GitHub Actions; can also be run locally (GITHUB_TOKEN optional).
+- Upstream: live star badge of each upstream repo, merged / open PRs authored by USER,
+  and the most recently merged PR.
+- Building: own projects; a live star badge appears once a repo reaches MIN_OWN_STARS so
+  the profile never displays a row of zeros.
+
+Runs hourly in GitHub Actions; can also be run locally (GITHUB_TOKEN optional).
 """
 import json
 import os
@@ -15,7 +18,7 @@ from pathlib import Path
 
 USER = "Eliseowzy"
 README = Path(__file__).resolve().parent.parent / "README.md"
-START, END = "<!-- upstream:start -->", "<!-- upstream:end -->"
+MIN_OWN_STARS = 10
 
 UPSTREAMS = [
     {
@@ -38,17 +41,68 @@ UPSTREAMS = [
     },
 ]
 
+# Each entry: title markdown, list of repos whose stars are summed, description.
+BUILDING = [
+    {
+        "title": f"**[subo](https://github.com/{USER}/subo)**",
+        "repos": [f"{USER}/subo"],
+        "desc": "素帛, a LaTeX editor that works out of the box",
+    },
+    {
+        "title": f"**[docx-eval-public](https://github.com/{USER}/docx-eval-public)**",
+        "repos": [f"{USER}/docx-eval-public"],
+        "desc": "offline eval suite for DOCX engines & AI document editing, benchmarked against Microsoft Word",
+    },
+    {
+        "title": f"**[bolt](https://github.com/{USER}/bolt)**",
+        "repos": [f"{USER}/bolt"],
+        "desc": "lightweight agent runtime: tool calling, async tasks, MCP, Feishu / WeCom channels",
+    },
+    {
+        "title": "**MCP servers**",
+        "repos": [
+            f"{USER}/cnbs-mcp-server",
+            f"{USER}/tencent-careers-mcp-server",
+            f"{USER}/alibaba-careers-mcp-server",
+            f"{USER}/bytedance-careers-mcp-server",
+        ],
+        "desc": (
+            f"[cnbs](https://github.com/{USER}/cnbs-mcp-server) (China NBS + global macro data) · careers: "
+            f"[Tencent](https://github.com/{USER}/tencent-careers-mcp-server) / "
+            f"[Alibaba](https://github.com/{USER}/alibaba-careers-mcp-server) / "
+            f"[ByteDance](https://github.com/{USER}/bytedance-careers-mcp-server)"
+        ),
+    },
+]
 
-def search(query: str) -> dict:
-    url = "https://api.github.com/search/issues?" + urllib.parse.urlencode(
-        {"q": query, "per_page": 100}
-    )
+
+def api(path: str, params: dict | None = None) -> dict:
+    url = "https://api.github.com/" + path
+    if params:
+        url += "?" + urllib.parse.urlencode(params)
     headers = {"Accept": "application/vnd.github+json", "User-Agent": USER}
     token = os.environ.get("GITHUB_TOKEN")
     if token:
         headers["Authorization"] = f"Bearer {token}"
     with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as r:
         return json.load(r)
+
+
+def search(query: str) -> dict:
+    return api("search/issues", {"q": query, "per_page": 100})
+
+
+def stars(repo: str) -> int:
+    return api(f"repos/{repo}")["stargazers_count"]
+
+
+def star_badge(repo: str) -> str:
+    """Live shields.io badge: rendered on view, so the count stays current."""
+    img = (
+        f"https://img.shields.io/github/stars/{repo}"
+        "?style=flat-square&logo=github&label=stars&labelColor=24292f&color=24292f"
+    )
+    return f'<a href="https://github.com/{repo}/stargazers"><img src="{img}" alt="stars" align="absmiddle"></a>'
 
 
 def md_escape(text: str) -> str:
@@ -60,7 +114,7 @@ def pr_link(repo: str, state: str) -> str:
     return f"https://github.com/{repo}/pulls?q={q}"
 
 
-def render_entry(u: dict) -> str:
+def render_upstream(u: dict) -> str:
     repo = u["repo"]
     merged = search(f"is:pr author:{USER} repo:{repo} is:merged")
     opened = search(f"is:pr author:{USER} repo:{repo} is:open")
@@ -73,7 +127,7 @@ def render_entry(u: dict) -> str:
         stats.append(f"[{n_open} open]({pr_link(repo, 'open')})")
 
     lines = [
-        f"- **[{u['name']}](https://github.com/{repo})** — {u['what']} · {' · '.join(stats)}  ",
+        f"- **[{u['name']}](https://github.com/{repo})** {star_badge(repo)} — {u['what']} · {' · '.join(stats)}  ",
         f"  {u['focus']}",
     ]
     items = [i for i in merged["items"] if i.get("pull_request", {}).get("merged_at")]
@@ -87,14 +141,24 @@ def render_entry(u: dict) -> str:
     return "\n".join(lines)
 
 
-def main() -> int:
-    block = "\n".join(render_entry(u) for u in UPSTREAMS)
-    text = README.read_text(encoding="utf-8")
-    pattern = re.compile(re.escape(START) + r".*?" + re.escape(END), re.S)
+def render_building(b: dict) -> str:
+    # Own repos: show a live badge per repo once it reaches MIN_OWN_STARS.
+    badge = "".join(f" {star_badge(r)}" for r in b["repos"] if stars(r) >= MIN_OWN_STARS)
+    return f"- {b['title']}{badge} — {b['desc']}"
+
+
+def replace_block(text: str, name: str, block: str) -> str:
+    start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
+    pattern = re.compile(re.escape(start) + r".*?" + re.escape(end), re.S)
     if not pattern.search(text):
-        print("markers not found in README.md", file=sys.stderr)
-        return 1
-    new = pattern.sub(lambda _: f"{START}\n{block}\n{END}", text)
+        raise SystemExit(f"markers for '{name}' not found in README.md")
+    return pattern.sub(lambda _: f"{start}\n{block}\n{end}", text)
+
+
+def main() -> int:
+    text = README.read_text(encoding="utf-8")
+    new = replace_block(text, "upstream", "\n".join(render_upstream(u) for u in UPSTREAMS))
+    new = replace_block(new, "building", "\n".join(render_building(b) for b in BUILDING))
     if new != text:
         README.write_text(new, encoding="utf-8")
         print("README.md updated")
