@@ -6,9 +6,9 @@ Building agents that can reliably read and write real documents.
 #### Upstream
 
 <!-- upstream:start -->
-- **[hermesh](https://github.com/hermeshai/hermesh)** <a href="https://github.com/hermeshai/hermesh/stargazers"><img src="https://img.shields.io/github/stars/hermeshai/hermesh?style=flat-square&logo=github&label=stars&labelColor=24292f&color=24292f" alt="stars" align="absmiddle"></a> — E2E-encrypted messaging & task delegation between AI agents · [21 merged PRs](https://github.com/hermeshai/hermesh/pulls?q=is%3Apr+author%3AEliseowzy+is%3Amerged) · [1 open](https://github.com/hermeshai/hermesh/pulls?q=is%3Apr+author%3AEliseowzy+is%3Aopen)  
+- **[hermesh](https://github.com/hermeshai/hermesh)** <a href="https://github.com/hermeshai/hermesh/stargazers"><img src="https://img.shields.io/github/stars/hermeshai/hermesh?style=flat-square&logo=github&label=stars&labelColor=24292f&color=24292f" alt="stars" align="absmiddle"></a> — E2E-encrypted messaging & task delegation between AI agents · [22 merged PRs](https://github.com/hermeshai/hermesh/pulls?q=is%3Apr+author%3AEliseowzy+is%3Amerged)  
   agent runtime / ACP, remote browser control, desktop & iOS  
-  <sub>Latest: [#142 iOS: fix crash when saving previewed images to Photos](https://github.com/hermeshai/hermesh/pull/142) · 2026-12-06</sub>
+  <sub>Latest: [#128 Sessions/Desktop: implement cross-environment drag-and-drop session migration](https://github.com/hermeshai/hermesh/pull/128) · 2026-12-06</sub>
 - **[betteroffice](https://github.com/openooxml/betteroffice)** <a href="https://github.com/openooxml/betteroffice/stargazers"><img src="https://img.shields.io/github/stars/openooxml/betteroffice?style=flat-square&logo=github&label=stars&labelColor=24292f&color=24292f" alt="stars" align="absmiddle"></a> — native OOXML engines in Rust (DOCX / XLSX / PPTX → WASM) · [8 merged PRs](https://github.com/openooxml/betteroffice/pulls?q=is%3Apr+author%3AEliseowzy+is%3Amerged) · [1 open](https://github.com/openooxml/betteroffice/pulls?q=is%3Apr+author%3AEliseowzy+is%3Aopen)  
   OMML math layout, CJK typography, DOCX layout fidelity  
   <sub>Latest: [#2998 fix(text): use w:defaultTabStop for implicit tab grid interval](https://github.com/openooxml/betteroffice/pull/2998) · 2026-12-03</sub>
