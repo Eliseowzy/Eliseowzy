@@ -1,8 +1,8 @@
 ### Wang Zhiyi
 
 Building agents that can reliably read and write real documents.  
-让 Agent 可靠地读写真实文档 —— agent harness · OOXML / LaTeX engines · evals. Mostly Rust & TypeScript.
-Harness爱好者.
+LLM应用研发 · 关注ai-native的文档解决方案 · 坚信AGI
+
 
 #### Upstream
 
