@@ -1,7 +1,7 @@
 ### Wang Zhiyi
 
 Building agents that can reliably read and write real documents.  
-LLM应用研发 · 关注ai-native的文档解决方案 · 坚信AGI
+LLM应用研发 · 关注ai-native的办公场景基础组件、Managed Agents等 · 坚信AGI
 
 
 #### Upstream
