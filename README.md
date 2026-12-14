@@ -13,8 +13,9 @@ LLM应用研发 · 关注ai-native的办公场景基础组件、Managed Agents�
 - **[betteroffice](https://github.com/openooxml/betteroffice)** <a href="https://github.com/openooxml/betteroffice/stargazers"><img src="https://img.shields.io/github/stars/openooxml/betteroffice?style=flat-square&logo=github&label=stars&labelColor=24292f&color=24292f" alt="stars" align="absmiddle"></a> — native OOXML engines in Rust (DOCX / XLSX / PPTX → WASM) · [8 merged PRs](https://github.com/openooxml/betteroffice/pulls?q=is%3Apr+author%3AEliseowzy+is%3Amerged) · [1 open](https://github.com/openooxml/betteroffice/pulls?q=is%3Apr+author%3AEliseowzy+is%3Aopen)  
   OMML math layout, CJK typography, DOCX layout fidelity  
   <sub>Latest: [#2998 fix(text): use w:defaultTabStop for implicit tab grid interval](https://github.com/openooxml/betteroffice/pull/2998) · 2026-12-03</sub>
-- **[IronCalc](https://github.com/ironcalc/IronCalc)** <a href="https://github.com/ironcalc/IronCalc/stargazers"><img src="https://img.shields.io/github/stars/ironcalc/IronCalc?style=flat-square&logo=github&label=stars&labelColor=24292f&color=24292f" alt="stars" align="absmiddle"></a> — spreadsheet engine in Rust · [1 open](https://github.com/ironcalc/IronCalc/pulls?q=is%3Apr+author%3AEliseowzy+is%3Aopen)  
-  formula functions
+- **[IronCalc](https://github.com/ironcalc/IronCalc)** <a href="https://github.com/ironcalc/IronCalc/stargazers"><img src="https://img.shields.io/github/stars/ironcalc/IronCalc?style=flat-square&logo=github&label=stars&labelColor=24292f&color=24292f" alt="stars" align="absmiddle"></a> — spreadsheet engine in Rust · [1 merged PR](https://github.com/ironcalc/IronCalc/pulls?q=is%3Apr+author%3AEliseowzy+is%3Amerged)  
+  formula functions  
+  <sub>Latest: [#1852 TEXTJOIN: enforce 32767-char limit and preserve trailing blank delimiters](https://github.com/ironcalc/IronCalc/pull/1852) · 2026-12-10</sub>
 <!-- upstream:end -->
 
 #### Building
