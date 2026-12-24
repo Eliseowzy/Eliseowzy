@@ -7,9 +7,9 @@ LLM应用研发 · 关注ai-native的办公场景基础组件、Managed Agents�
 #### Upstream
 
 <!-- upstream:start -->
-- **[hermesh](https://github.com/hermeshai/hermesh)** <a href="https://github.com/hermeshai/hermesh/stargazers"><img src="https://img.shields.io/github/stars/hermeshai/hermesh?style=flat-square&logo=github&label=stars&labelColor=24292f&color=24292f" alt="stars" align="absmiddle"></a> — E2E-encrypted messaging & task delegation between AI agents · [45 merged PRs](https://github.com/hermeshai/hermesh/pulls?q=is%3Apr+author%3AEliseowzy+is%3Amerged) · [2 open](https://github.com/hermeshai/hermesh/pulls?q=is%3Apr+author%3AEliseowzy+is%3Aopen)  
+- **[hermesh](https://github.com/hermeshai/hermesh)** <a href="https://github.com/hermeshai/hermesh/stargazers"><img src="https://img.shields.io/github/stars/hermeshai/hermesh?style=flat-square&logo=github&label=stars&labelColor=24292f&color=24292f" alt="stars" align="absmiddle"></a> — E2E-encrypted messaging & task delegation between AI agents · [47 merged PRs](https://github.com/hermeshai/hermesh/pulls?q=is%3Apr+author%3AEliseowzy+is%3Amerged)  
   agent runtime / ACP, remote browser control, desktop & iOS  
-  <sub>Latest: [#298 Desktop: 移除通知设置中只读的「连接请求」行](https://github.com/hermeshai/hermesh/pull/298) · 2026-12-22</sub>
+  <sub>Latest: [#304 Desktop：支持在 Word 和 Excel 中双指缩放](https://github.com/hermeshai/hermesh/pull/304) · 2026-12-24</sub>
 - **[betteroffice](https://github.com/openooxml/betteroffice)** <a href="https://github.com/openooxml/betteroffice/stargazers"><img src="https://img.shields.io/github/stars/openooxml/betteroffice?style=flat-square&logo=github&label=stars&labelColor=24292f&color=24292f" alt="stars" align="absmiddle"></a> — native OOXML engines in Rust (DOCX / XLSX / PPTX → WASM) · [13 merged PRs](https://github.com/openooxml/betteroffice/pulls?q=is%3Apr+author%3AEliseowzy+is%3Amerged) · [2 open](https://github.com/openooxml/betteroffice/pulls?q=is%3Apr+author%3AEliseowzy+is%3Aopen)  
   OMML math layout, CJK typography, DOCX layout fidelity  
   <sub>Latest: [#2999 fix(docx): keep section-end paragraph holding its own page break](https://github.com/openooxml/betteroffice/pull/2999) · 2026-12-23</sub>
