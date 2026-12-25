@@ -7,9 +7,9 @@ LLM应用研发 · 关注ai-native的办公场景基础组件、Managed Agents�
 #### Upstream
 
 <!-- upstream:start -->
-- **[hermesh](https://github.com/hermeshai/hermesh)** <a href="https://github.com/hermeshai/hermesh/stargazers"><img src="https://img.shields.io/github/stars/hermeshai/hermesh?style=flat-square&logo=github&label=stars&labelColor=24292f&color=24292f" alt="stars" align="absmiddle"></a> — E2E-encrypted messaging & task delegation between AI agents · [47 merged PRs](https://github.com/hermeshai/hermesh/pulls?q=is%3Apr+author%3AEliseowzy+is%3Amerged)  
+- **[hermesh](https://github.com/hermeshai/hermesh)** <a href="https://github.com/hermeshai/hermesh/stargazers"><img src="https://img.shields.io/github/stars/hermeshai/hermesh?style=flat-square&logo=github&label=stars&labelColor=24292f&color=24292f" alt="stars" align="absmiddle"></a> — E2E-encrypted messaging & task delegation between AI agents · [50 merged PRs](https://github.com/hermeshai/hermesh/pulls?q=is%3Apr+author%3AEliseowzy+is%3Amerged)  
   agent runtime / ACP, remote browser control, desktop & iOS  
-  <sub>Latest: [#304 Desktop：支持在 Word 和 Excel 中双指缩放](https://github.com/hermeshai/hermesh/pull/304) · 2026-12-24</sub>
+  <sub>Latest: [#332 修复模型启动期间补发消息留到下一轮的问题，并显示引导请求状态](https://github.com/hermeshai/hermesh/pull/332) · 2026-12-25</sub>
 - **[betteroffice](https://github.com/openooxml/betteroffice)** <a href="https://github.com/openooxml/betteroffice/stargazers"><img src="https://img.shields.io/github/stars/openooxml/betteroffice?style=flat-square&logo=github&label=stars&labelColor=24292f&color=24292f" alt="stars" align="absmiddle"></a> — native OOXML engines in Rust (DOCX / XLSX / PPTX → WASM) · [13 merged PRs](https://github.com/openooxml/betteroffice/pulls?q=is%3Apr+author%3AEliseowzy+is%3Amerged) · [2 open](https://github.com/openooxml/betteroffice/pulls?q=is%3Apr+author%3AEliseowzy+is%3Aopen)  
   OMML math layout, CJK typography, DOCX layout fidelity  
   <sub>Latest: [#2999 fix(docx): keep section-end paragraph holding its own page break](https://github.com/openooxml/betteroffice/pull/2999) · 2026-12-23</sub>
